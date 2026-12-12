@@ -62,11 +62,21 @@ struct PokemonAPI{
         }
 
 
-        //MARK: - Detail of one pokemon, we use the url that comes in the list
-        func fetchPokemonDetail(url:String) async throws -> PokemonDetail {
+        //MARK: - Detail of one pokemon -> https://pokeapi.co/api/v2/pokemon/{id}
+        func fetchPokemonDetail(id:Int) async throws -> PokemonDetail {
 
-            // 1. URL
-            guard let url:URL = URL(string: url) else {
+            // the id needs to be 1 or more
+            guard id > 0 else {
+                throw PokemonAPIErrors.missingParams
+            }
+
+            // 1. Build the URL with URLComponents -> base url + "/25"
+            guard var components = URLComponents(string: baseURL) else {
+                throw PokemonAPIErrors.invalidURL
+            }
+            components.path += "/\(id)"
+
+            guard let url:URL = components.url else {
                 throw PokemonAPIErrors.invalidURL
             }
 

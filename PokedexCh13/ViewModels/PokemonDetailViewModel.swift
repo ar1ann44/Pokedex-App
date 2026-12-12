@@ -19,13 +19,13 @@ class PokemonDetailViewModel{
     //call your service
     private let pokemonAPI:PokemonAPI = PokemonAPI()
 
-    // we use the url of the list to get the detail
+    // we use the number (id) of the pokemon to get the detail
     func load(pokemon:PokemonEntry) async {
         isLoading = true
         errorMessage = nil
 
         do{
-            detail = try await pokemonAPI.fetchPokemonDetail(url: pokemon.url)
+            detail = try await pokemonAPI.fetchPokemonDetail(id: pokemon.number)
         }catch{
             errorMessage = "Could not load \(pokemon.name.capitalized)"
         }
